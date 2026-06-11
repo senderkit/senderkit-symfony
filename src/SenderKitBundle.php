@@ -27,14 +27,14 @@ final class SenderKitBundle extends AbstractBundle
         // Symfony 6.4 types rootNode() as the base NodeDefinition; narrow for static analysis.
         assert($rootNode instanceof ArrayNodeDefinition);
 
-        $rootNode
-            ->children()
-                ->scalarNode('api_key')->defaultValue('')->end()
-                ->scalarNode('base_url')->defaultValue('https://api.senderkit.com')->end()
-                ->integerNode('timeout_ms')->defaultValue(30000)->end()
-                ->integerNode('max_retries')->defaultValue(2)->end()
-                ->scalarNode('webhook_secret')->defaultNull()->end()
-            ->end();
+        // Per-statement style: Symfony 6.4's fluent chain loses type information
+        // after end(), which static analysis rejects.
+        $children = $rootNode->children();
+        $children->scalarNode('api_key')->defaultValue('');
+        $children->scalarNode('base_url')->defaultValue('https://api.senderkit.com');
+        $children->integerNode('timeout_ms')->defaultValue(30000);
+        $children->integerNode('max_retries')->defaultValue(2);
+        $children->scalarNode('webhook_secret')->defaultNull();
     }
 
     /** @param array<string,mixed> $config */

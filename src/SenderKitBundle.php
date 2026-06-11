@@ -7,6 +7,7 @@ namespace SenderKit\Symfony;
 use SenderKit\Client;
 use SenderKit\Symfony\Webhook\RequestVerifier;
 use SenderKit\Webhook\WebhookVerifier;
+use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
@@ -22,7 +23,11 @@ final class SenderKitBundle extends AbstractBundle
 
     public function configure(DefinitionConfigurator $definition): void
     {
-        $definition->rootNode()
+        $rootNode = $definition->rootNode();
+        // Symfony 6.4 types rootNode() as the base NodeDefinition; narrow for static analysis.
+        assert($rootNode instanceof ArrayNodeDefinition);
+
+        $rootNode
             ->children()
                 ->scalarNode('api_key')->defaultValue('')->end()
                 ->scalarNode('base_url')->defaultValue('https://api.senderkit.com')->end()

@@ -1,0 +1,26 @@
+{
+  "name": "senderkit/senderkit-symfony",
+  "description": "Symfony bundle for the SenderKit PHP SDK — DI wiring, configuration, webhook request verifier.",
+  "type": "symfony-bundle",
+  "license": "MIT",
+  "homepage": "https://senderkit.com",
+  "require": {
+    "php": ">=8.1",
+    "senderkit/senderkit-php": "^0.1",
+    "symfony/config": "^6.4 || ^7.0",
+    "symfony/dependency-injection": "^6.4 || ^7.0",
+    "symfony/http-foundation": "^6.4 || ^7.0",
+    "symfony/http-kernel": "^6.4 || ^7.0"
+  },
+  "require-dev": {
+    "nyholm/psr7": "^1.8",
+    "phpunit/phpunit": "^10.5",
+    "symfony/framework-bundle": "^6.4 || ^7.0",
+    "symfony/http-client": "^6.4 || ^7.0"
+  },
+  "suggest": {
+    "symfony/http-client": "Wires the framework's PSR-18 client (Psr18Client) into the SDK automatically."
+  },
+  "autoload": { "psr-4": { "SenderKit\\Symfony\\": "src/" } },
+  "autoload-dev": { "psr-4": { "SenderKit\\Symfony\\Tests\\": "tests/" } }
+}

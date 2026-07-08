@@ -15,6 +15,21 @@ final class BundleTest extends KernelTestCase
         return TestKernel::class;
     }
 
+    protected function tearDown(): void
+    {
+        // Booting the kernel leaves a global exception handler registered, which
+        // PHPUnit 11 flags as a risky test. Pop it — but only for the tests that
+        // actually booted, and only the exception handler (the kernel doesn't
+        // leave a stray error handler, so restoring that would remove PHPUnit's).
+        $booted = static::$kernel !== null;
+
+        parent::tearDown();
+
+        if ($booted) {
+            restore_exception_handler();
+        }
+    }
+
     public function test_kernel_boots_and_container_resolves_client(): void
     {
         self::bootKernel();
